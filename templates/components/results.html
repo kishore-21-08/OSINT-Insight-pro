@@ -1,0 +1,312 @@
+{% if result %}
+
+<section class="mt-5">
+
+    <h2 class="section-title">
+        Investigation Results
+    </h2>
+
+    <!-- ================= EMAIL RESULT ================= -->
+
+    {% if search_type == "email" %}
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="result-card">
+                <h4>Email Investigation</h4>
+                <hr>
+                <table class="table table-dark table-borderless">
+                    <tr>
+                        <th>Email</th>
+                        <td id="email" data-copy="{{ result.get('Target','-') }}">
+                            {{ result.get("Target","-") }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyText('email', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>{{ result.get("Status","-") }}</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th>Normalized Email</th>
+                        <td id="normalized" data-copy="{{ result.get('Normalized Email','-') }}">
+                            {{ result.get("Normalized Email","-") }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyText('normalized', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Domain</th>
+                        <td id="emaildomain" data-copy="{{ result.get('Domain','-') }}">
+                            {{ result.get("Domain","-") }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyText('emaildomain', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% if result.get("Error") %}
+                    <tr>
+                        <th>Error</th>
+                        <td colspan="2">{{ result.get("Error") }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DOMAIN RESULT ================= -->
+
+    {% elif search_type == "domain" %}
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+            <div class="result-card">
+                <h4>Overview</h4>
+                <hr>
+                <table class="table table-dark table-borderless">
+                    <tr>
+                        <th>Target</th>
+                        <td id="target" data-copy="{{ result.get('Target','-') }}">
+                            {{ result.get("Target","-") }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyText('target', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>IP Address</th>
+                        <td id="ip" data-copy="{{ result.get('IP Address','-') }}">
+                            {{ result.get("IP Address","-") }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyText('ip', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Hostname</th>
+                        <td id="host" data-copy="{{ result.get('Hostname','-') }}">
+                            {{ result.get("Hostname","-") }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyText('host', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>{{ result.get("Status","-") }}</td>
+                        <td></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="result-card">
+                <h4>WHOIS Information</h4>
+                <hr>
+                <table class="table table-dark table-borderless">
+                    <tr>
+                        <th>Registrar</th>
+                        <td id="registrar" data-copy="{{ result.get('Registrar','-') }}">
+                            {{ result.get("Registrar","-") }}
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="copyText('registrar', this)">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Creation Date</th>
+                        <td>{{ result.get("Creation Date","-") }}</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th>Expiration Date</th>
+                        <td>{{ result.get("Expiration Date","-") }}</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th>Updated Date</th>
+                        <td>{{ result.get("Updated Date","-") }}</td>
+                        <td></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="result-card">
+                <h4>DNS Records</h4>
+                <hr>
+                <table class="table table-dark table-borderless">
+                    <tr><th>A Records</th><td>{{ result.get("A Records","-") }}</td></tr>
+                    <tr><th>MX Records</th><td>{{ result.get("MX Records","-") }}</td></tr>
+                    <tr><th>Name Servers</th><td>{{ result.get("Name Servers","-") }}</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="result-card">
+                <h4>IP Intelligence</h4>
+                <hr>
+                <table class="table table-dark table-borderless">
+                    <tr><th>Country</th><td>{{ result.get("Country","-") }}</td></tr>
+                    <tr><th>Region</th><td>{{ result.get("Region","-") }}</td></tr>
+                    <tr><th>City</th><td>{{ result.get("City","-") }}</td></tr>
+                    <tr><th>ISP</th><td>{{ result.get("ISP","-") }}</td></tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= USERNAME RESULT ================= -->
+
+   {% elif search_type == "username" %}
+
+<div class="row">
+
+<div class="col-lg-12">
+
+<div class="result-card">
+
+<h4>Username Investigation</h4>
+
+<hr>
+
+<table class="table table-dark table-hover align-middle">
+
+<tr>
+
+<th>Target</th>
+
+<td>{{ result["Target"] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Status</th>
+
+<td>{{ result["Status"] }}</td>
+
+</tr>
+
+<tr>
+
+<th>Profiles Found</th>
+
+<td>
+
+<span class="badge bg-success">
+
+{{ result["Profiles Found"] }}
+
+</span>
+
+</td>
+
+</tr>
+
+</table>
+
+<hr>
+
+<h5>Discovered Profiles</h5>
+
+<table class="table table-dark table-hover">
+
+<thead>
+
+<tr>
+
+<th>Platform</th>
+
+<th>Profile</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for key,value in result.items() %}
+
+{% if key not in ["Target","Status","Profiles Found"] %}
+
+<tr>
+
+<td>
+
+{{ key }}
+
+</td>
+
+<td>
+
+<a href="{{ value }}"
+
+target="_blank"
+
+class="text-info">
+
+{{ value }}
+
+</a>
+
+</td>
+
+</tr>
+
+{% endif %}
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+    <!-- Download Button -->
+
+    <div class="text-end mt-4">
+
+        <a href="/download" class="btn btn-success">
+
+            <i class="bi bi-download me-2"></i>
+
+            Download PDF Report
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endif %}

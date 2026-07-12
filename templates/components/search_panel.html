@@ -1,0 +1,75 @@
+<div class="search-card shadow">
+
+    <form method="POST">
+
+        <div class="row g-3">
+
+            <div class="col-lg-3">
+
+                <label class="form-label">
+
+                    Search Type
+
+                </label>
+
+                <select
+                    class="form-select"
+                    name="search_type">
+
+                    <option value="domain">
+
+                        Domain Lookup
+
+                    </option>
+
+                    <option value="email">
+
+                        Email Lookup
+
+                    </option>
+
+                    <option value="username">
+
+                        Username Lookup
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <label class="form-label">
+
+                    Search Target
+
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="query"
+                    placeholder="Enter a domain, email or username..."
+                    required>
+
+            </div>
+
+            <div class="col-lg-2 d-flex align-items-end">
+
+                <button
+                    class="btn btn-primary w-100">
+
+                    <i class="bi bi-search me-2"></i>
+
+                    Analyze
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>

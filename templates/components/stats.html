@@ -1,0 +1,67 @@
+<div class="row g-4 mt-5">
+
+    <div class="col-lg-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-search"></i>
+            </div>
+
+            <h2>{{ total_searches|default(0) }}</h2>
+
+            <p>Total Searches</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-globe2"></i>
+            </div>
+
+            <h2>{{ domain_count|default(0) }}</h2>
+
+            <p>Domain Lookups</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-envelope"></i>
+            </div>
+
+            <h2>{{ email_count|default(0) }}</h2>
+
+            <p>Email Lookups</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                <i class="bi bi-person"></i>
+            </div>
+
+            <h2>{{ username_count|default(0) }}</h2>
+
+            <p>Username Lookups</p>
+
+        </div>
+
+    </div>
+
+</div>
